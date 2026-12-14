@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard - hackerBuddy</title>
-  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/dashBoard.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
 </head>
-<body class="dashboard-body">
+<body data-private class="dashboard-body">
 
   <header class="auth-topbar">
     <div class="topbar-left">
@@ -185,6 +185,7 @@
             <label>Skills (comma-separated)</label>
             <input type="text" id="input-skills" placeholder="e.g. React, Node.js, Python, Figma" />
           </div>
+          <p class="form-error" id="profile-error" role="alert"></p>
           <div class="modal-actions">
             <button type="button" class="cancel-btn" id="cancel-modal-btn">Cancel</button>
             <button type="submit" class="save-btn">Save Changes</button>
@@ -194,6 +195,7 @@
     </div>
   </main>
 
-  <script src="./js/dashboard.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/dashBoard.js"></script>
 </body>
 </html>

@@ -782,3 +782,10 @@ body.dashboard-body {
 .drawer-backdrop.active {
   display: block !important;
 }
+/* Error line in the edit-profile form. */
+.form-error {
+  min-height: 18px;
+  margin: 4px 0 10px;
+  color: #ff6b6b;
+  font-size: 14px;
+}

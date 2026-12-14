@@ -6,19 +6,20 @@
     <title>login page</title>
     <link rel="stylesheet" href="/css/styles.css"/>
 </head>
-<body>
+<body data-auth-page>
     <div class="container">
         <div class="form">
             <h1 class="welcome">Welcome back!👋</h1> 
             <p class="log">Login to continue</p>
-            <input type="email" pattern=".+@example\.com"  placeholder="Email"/>
-            <div class="pass">
-                <input type="password" placeholder="Password"/>
-                <button class="forgot">Forgot password?</button>
-            </div>
-                <form action="/login" method="POST">
+            <form id="login-form" data-auth="/api/auth/login">
+                <input type="email" name="email" placeholder="Email" autocomplete="email" required />
+                <div class="pass">
+                    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required />
+                    <button type="button" class="forgot">Forgot password?</button>
+                </div>
+                <p class="form-error" id="form-error" role="alert"></p>
                 <button type="submit" class="btn">Login</button>
-                </form>
+            </form>
             <div class="para">
                 <hr/>
                 <p>or continue with</p>
@@ -37,6 +38,8 @@
         </div>  
     </div>
 <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
-<script src="./js/script.js"> charset="UTF-8" </script>
+<script src="./js/script.js" charset="UTF-8"></script>
+<script src="./js/common.js"></script>
+<script src="./js/auth.js"></script>
 </body>
 </html>

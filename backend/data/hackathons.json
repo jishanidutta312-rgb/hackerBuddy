@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "hackodisha-2027",
+    "title": "HackOdisha 2027",
+    "description": "36-hour sprint focusing on Web3 protocols, AI-driven healthcare tooling, and open developer infrastructure.",
+    "startDate": "2027-01-16T09:00:00+05:30",
+    "endDate": "2027-01-18T18:00:00+05:30",
+    "mode": "hybrid",
+    "location": "Bhubaneswar",
+    "tags": ["AI / ML", "Web3", "Healthcare"],
+    "prize": "₹2,50,000",
+    "beginnerFriendly": true
+  },
+  {
+    "slug": "ethindia-2027",
+    "title": "EthIndia 2027",
+    "description": "Build next-generation decentralized applications, zero-knowledge proofs, and rollups.",
+    "startDate": "2027-02-05T09:00:00+05:30",
+    "endDate": "2027-02-07T18:00:00+05:30",
+    "mode": "in-person",
+    "location": "Bengaluru",
+    "tags": ["Solidity", "ZK-Rollups", "DeFi"],
+    "prize": "$50,000 USD",
+    "beginnerFriendly": false
+  },
+  {
+    "slug": "global-ai-sprint",
+    "title": "Global AI Sprint",
+    "description": "Collaborate remotely across time zones to ship multimodal agent workflows, LLM applications, and developer tools.",
+    "startDate": "2027-03-01T00:00:00Z",
+    "endDate": "2027-03-03T23:59:00Z",
+    "mode": "online",
+    "location": "Global",
+    "tags": ["Agents", "FastAPI", "PyTorch"],
+    "prize": "$25,000 USD",
+    "beginnerFriendly": true
+  }
+]

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved - hackerBuddy</title>
+  <link rel="stylesheet" href="./css/dashBoard.css" />
+  <link rel="stylesheet" href="./css/saved.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body data-private class="dashboard-body">
+
+  <header class="auth-topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle-btn" id="sidebar-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="/dashboard" class="brand-link">
+        <h1><span class="purple">hacker</span>Buddy</h1>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-avatar" id="topbar-avatar-btn">
+        <img id="nav-avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=Builder" alt="Avatar" />
+        <span class="online-indicator"></span>
+      </div>
+    </div>
+  </header>
+
+  <aside class="side-drawer" id="side-drawer">
+    <div class="drawer-header">
+      <div class="drawer-user">
+        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Builder" id="drawer-avatar" alt="Avatar" />
+        <div>
+          <h4 id="drawer-user-name">Builder</h4>
+          <p id="drawer-user-tag">@builder</p>
+        </div>
+      </div>
+      <button class="drawer-close" id="drawer-close-btn">&times;</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="/dashboard" class="drawer-link">
+        <span class="drawer-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="/explore#teams" class="drawer-link">
+        <span class="drawer-icon">🔍</span>
+        <span>Explore Teams</span>
+      </a>
+      <a href="/teams" class="drawer-link">
+        <span class="drawer-icon">👥</span>
+        <span>My Teams</span>
+      </a>
+      <a href="/messages" class="drawer-link">
+        <span class="drawer-icon">💬</span>
+        <span>Messages</span>
+      </a>
+      <a href="/hackathons" class="drawer-link">
+        <span class="drawer-icon">🏆</span>
+        <span>Hackathons</span>
+      </a>
+      <a href="/saved" class="drawer-link active">
+        <span class="drawer-icon">🔖</span>
+        <span>Saved</span>
+      </a>
+      <a href="/dashboard#profile" class="drawer-link" id="drawer-profile-link">
+        <span class="drawer-icon">👤</span>
+        <span>Profile</span>
+      </a>
+      <a href="/settings" class="drawer-link">
+        <span class="drawer-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="/" class="logout-link" id="logout-btn">
+        <span class="drawer-icon">🚪</span>
+        <span>Log Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <main class="saved-page">
+    <header class="saved-header">
+      <div>
+        <p class="saved-label">YOUR SHORTLIST</p>
+        <h1>Saved</h1>
+        <p class="saved-desc">Hackathons, developers and teams you bookmarked. They are kept in this browser.</p>
+      </div>
+      <button type="button" id="clear-saved" class="saved-clear" hidden>Clear all</button>
+    </header>
+
+    <section class="saved-section">
+      <h2>🏆 Hackathons <span class="saved-count" id="count-hackathons">0</span></h2>
+      <div class="saved-grid" id="saved-hackathons"></div>
+    </section>
+
+    <section class="saved-section">
+      <h2>👨‍💻 Developers <span class="saved-count" id="count-developers">0</span></h2>
+      <div class="saved-grid" id="saved-developers"></div>
+    </section>
+
+    <section class="saved-section">
+      <h2>🚀 Teams <span class="saved-count" id="count-teams">0</span></h2>
+      <div class="saved-grid" id="saved-teams"></div>
+    </section>
+  </main>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/saved.js"></script>
+</body>
+</html>

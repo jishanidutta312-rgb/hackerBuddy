@@ -195,3 +195,14 @@
 .hackathons-page .event-btn:hover {
   opacity: 0.9;
 }
+.hackathons-page .status-badge.ended {
+  background: rgba(140, 140, 161, 0.18) !important;
+  color: #8c8ca1 !important;
+}
+
+.hackathons-page .empty-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #8c8ca1;
+  padding: 40px 0;
+}

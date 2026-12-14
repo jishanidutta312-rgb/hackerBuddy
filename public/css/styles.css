@@ -156,3 +156,15 @@ span{
     opacity: 0.5;
     transform: scale(o.95);
 }
+/* Inline error under auth forms. */
+.form-error {
+  min-height: 20px;
+  margin: 0 0 8px;
+  color: #ff6b6b;
+  font-size: 15px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

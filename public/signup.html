@@ -6,37 +6,16 @@
     <title>Sign up page</title>
     <link rel="stylesheet" href="./css/styles.css"/>
 </head>
-<script>
-  document.getElementById("signup-form").addEventListener("submit", function (e) {
-    const usernameInput = document.getElementById("username") || document.querySelector('input[name="username"]');
-    const enteredName = usernameInput && usernameInput.value.trim() ? usernameInput.value.trim() : "Builder";
 
-   
-    localStorage.removeItem("hackerBuddyUser");
-
-   
-    const freshUser = {
-      name: enteredName,
-      role: "",
-      college: "",
-      bio: "",
-      skills: [],
-      participations: 0,
-      invitesCount: 0,
-      activeSquad: "No Active Squad"
-    };
-
-    localStorage.setItem("hackerBuddyUser", JSON.stringify(freshUser));
-  });
-</script>
-<body>
+<body data-auth-page>
     <div class="container">
         <div class="form">
             <h1>Create your 🚀<br/>hackerBuddy account.</h1>
-            <form id="signup-form" action="/signup" method="POST">
-                <input type="text" id="username" name="username" placeholder="Username" required />
-                <input type="email" name="email" minlength="6" placeholder="Email"required/>
-                <input type="password" name="password" placeholder="Password"required/>
+            <form id="signup-form" data-auth="/api/auth/signup">
+                <input type="text" name="name" placeholder="Your name" autocomplete="name" minlength="2" maxlength="40" required />
+                <input type="email" name="email" placeholder="Email" autocomplete="email" required />
+                <input type="password" name="password" placeholder="Password (8+ characters)" autocomplete="new-password" minlength="8" maxlength="72" required />
+                <p class="form-error" id="form-error" role="alert"></p>
                 <button type="submit" class="btn">Sign Up</button>
             </form> 
             <div class="para">
@@ -60,6 +39,8 @@
         <img class="sign" src="./images/signUp.jpeg"/>
     </div>
 <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
-<script src="./js/signup.js"> charset="UTF-8" </script>
+<script src="./js/signup.js" charset="UTF-8"></script>
+<script src="./js/common.js"></script>
+<script src="./js/auth.js"></script>
 </body>
 </html>
