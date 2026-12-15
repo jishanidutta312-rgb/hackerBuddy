@@ -164,3 +164,42 @@
   text-transform: uppercase;
   margin: 0 0 8px 0 !important;
 }
+.explore-page .empty-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 28px;
+  border: 1.5px dashed rgb(52, 0, 92);
+  border-radius: 14px;
+  text-align: center;
+  color: #a7adc4;
+}
+
+.explore-page .empty-note a,
+.explore-page .filter-banner a {
+  color: blueviolet;
+  font-weight: 600;
+}
+
+.explore-page .filter-banner {
+  margin: 0 0 28px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: rgba(138, 43, 226, 0.15);
+  text-align: center;
+}
+
+.explore-page .filter-banner[hidden] {
+  display: none;
+}
+
+.explore-page .card-error {
+  min-height: 0;
+  margin: 8px 0 0;
+  color: #ff8a8a;
+  font-size: 13px;
+}
+
+.explore-page .action-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

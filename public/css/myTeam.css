@@ -520,3 +520,40 @@ body.teams-body {
   cursor: pointer;
   font-weight: 500;
 }
+a.btn-create-team {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.empty-teams {
+  padding: 40px 24px;
+  border: 1.5px dashed rgb(52, 0, 92);
+  border-radius: 14px;
+  text-align: center;
+  color: #a7adc4;
+}
+
+.empty-teams p {
+  margin: 0 0 10px;
+}
+
+.empty-teams a {
+  color: blueviolet;
+  font-weight: 600;
+}
+
+.chat-link {
+  font-size: 13px;
+  color: #a7adc4;
+}
+
+.danger-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 90, 90, 0.5);
+  color: #ff8a8a;
+  cursor: pointer;
+}
+
+.danger-btn:hover {
+  background: rgba(255, 90, 90, 0.12);
+}

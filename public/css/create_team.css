@@ -273,3 +273,15 @@ body.create-team-body {
     justify-content: center;
   }
 }
+/* Error line above the publish button. */
+.form-error {
+  min-height: 18px;
+  margin: 0 0 12px;
+  color: #ff6b6b;
+  font-size: 14px;
+}
+
+.btn-publish-team:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

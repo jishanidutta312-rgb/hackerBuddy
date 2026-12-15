@@ -1,37 +1,7 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const toggleBtn = document.getElementById("sidebar-toggle");
-  const drawer = document.getElementById("side-drawer");
-  const closeBtn = document.getElementById("drawer-close-btn");
-  const backdrop = document.getElementById("drawer-backdrop");
-
-  const openDrawer = () => {
-    drawer.classList.add("open");
-    backdrop.classList.add("active");
-  };
-
-  const closeDrawer = () => {
-    drawer.classList.remove("open");
-    backdrop.classList.remove("active");
-  };
-
-  if (toggleBtn) toggleBtn.onclick = openDrawer;
-  if (closeBtn) closeBtn.onclick = closeDrawer;
-  if (backdrop) backdrop.onclick = closeDrawer;
-
-  const storedUser = localStorage.getItem("hackerBuddyUser");
-  const user = storedUser ? JSON.parse(storedUser) : { name: "Builder" };
+document.addEventListener("DOMContentLoaded", async () => {
+  const user = (await HB.ready) || { name: "Builder" };
   const currentUsername = user.name || "Builder";
-  const userAvatar = user.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(currentUsername)}`;
-
-  const navAvatar = document.getElementById("nav-avatar");
-  const drawerAvatar = document.getElementById("drawer-avatar");
-  const drawerUserName = document.getElementById("drawer-user-name");
-  const drawerUserTag = document.getElementById("drawer-user-tag");
-
-  if (navAvatar) navAvatar.src = userAvatar;
-  if (drawerAvatar) drawerAvatar.src = userAvatar;
-  if (drawerUserName) drawerUserName.innerText = currentUsername;
-  if (drawerUserTag) drawerUserTag.innerText = `@${currentUsername.toLowerCase().replace(/\s+/g, "_")}`;
+  const userAvatar = HB.avatarFor(user);
 
   const chatStream = document.getElementById("chat-stream");
   const currentChatTitle = document.getElementById("current-chat-title");
@@ -82,72 +52,71 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = chatChannels[key];
     if (!data) return;
 
-    currentChatTitle.innerText = data.title;
-    currentChatDesc.innerText = data.desc;
-    currentChatIcon.innerText = data.icon;
+    currentChatTitle.textContent = data.title;
+    currentChatDesc.textContent = data.desc;
+    currentChatIcon.textContent = data.icon;
     messageInput.placeholder = `Message #${data.title}...`;
 
-    chatStream.innerHTML = "";
-
-    data.messages.forEach(msg => {
-      appendBubble(msg.sender, msg.seed, msg.text, msg.time, msg.outgoing);
-    });
-
-    chatStream.scrollTop = chatStream.scrollHeight;
+    chatStream.replaceChildren();
+    data.messages.forEach((msg) => appendBubble(msg.sender, msg.seed, msg.text, msg.time, msg.outgoing));
   }
 
+  function createEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // Built with DOM nodes and textContent so a message like "<img onerror=...>"
+  // is shown as text instead of being executed.
   function appendBubble(sender, seed, text, time, isOutgoing) {
-    const group = document.createElement("div");
-    group.className = `message-group ${isOutgoing ? "outgoing" : "incoming"}`;
+    const group = createEl("div", `message-group ${isOutgoing ? "outgoing" : "incoming"}`);
 
-    const avatarSrc = isOutgoing 
-      ? userAvatar 
+    const avatar = createEl("img", "msg-avatar");
+    avatar.src = isOutgoing
+      ? userAvatar
       : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(seed)}`;
+    avatar.alt = sender;
 
-    group.innerHTML = `
-      <img class="msg-avatar" src="${avatarSrc}" alt="${sender}" />
-      <div class="msg-bubble-wrap">
-        <div class="msg-author">${sender} <span class="msg-timestamp">${time}</span></div>
-        <div class="msg-text">${text}</div>
-      </div>
-    `;
+    const author = createEl("div", "msg-author", `${sender} `);
+    author.append(createEl("span", "msg-timestamp", time));
 
+    const wrap = createEl("div", "msg-bubble-wrap");
+    wrap.append(author, createEl("div", "msg-text", text));
+
+    group.append(avatar, wrap);
     chatStream.appendChild(group);
     chatStream.scrollTop = chatStream.scrollHeight;
   }
 
-  document.querySelectorAll(".chat-item").forEach(item => {
+  document.querySelectorAll(".chat-item").forEach((item) => {
     item.addEventListener("click", () => {
-      document.querySelectorAll(".chat-item").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".chat-item").forEach((c) => c.classList.remove("active"));
       item.classList.add("active");
       activeChatKey = item.getAttribute("data-chat-id");
       renderStream(activeChatKey);
     });
   });
 
-  if (composerForm) {
-    composerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = messageInput.value.trim();
-      if (!text) return;
+  composerForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = messageInput.value.trim();
+    if (!text) return;
 
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    appendBubble(currentUsername, currentUsername, text, timeStr, true);
 
-      appendBubble(currentUsername, currentUsername, text, timeStr, true);
-
-      if (chatChannels[activeChatKey]) {
-        chatChannels[activeChatKey].messages.push({
-          sender: currentUsername,
-          seed: currentUsername,
-          text: text,
-          time: timeStr,
-          outgoing: true
-        });
-      }
-
-      messageInput.value = "";
+    chatChannels[activeChatKey]?.messages.push({
+      sender: currentUsername,
+      seed: currentUsername,
+      text,
+      time: timeStr,
+      outgoing: true,
     });
-  }
+
+    messageInput.value = "";
+  });
+
   renderStream(activeChatKey);
 });

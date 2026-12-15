@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
 </head>
-<body class="create-team-body">
+<body data-private class="create-team-body">
 
   
   <header class="auth-topbar">
@@ -46,10 +46,6 @@
             <label for="target-event">Target Hackathon</label>
             <select id="target-event" class="form-select" required>
               <option value="" disabled selected>Select an upcoming event</option>
-              <option value="HackOdisha 2026">HackOdisha 2026 (Hybrid)</option>
-              <option value="EthIndia 2026">EthIndia 2026 (In-Person)</option>
-              <option value="Global AI Sprint">Global AI Sprint (Online)</option>
-              <option value="Independent / Other">Other / Open Source</option>
             </select>
           </div>
         </div>
@@ -118,6 +114,8 @@
       </div>
 
     
+      <p class="form-error" id="form-error" role="alert"></p>
+
       <div class="actions-container">
         <button type="submit" class="btn-publish-team" id="publish-btn">Publish Team Squad</button>
         <span class="or-divider">or explore existing groups</span>
@@ -126,6 +124,7 @@
     </form>
   </main>
 
+  <script src="./js/common.js"></script>
   <script src="./js/create_team.js"></script>
 </body>
 </html>
